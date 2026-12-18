@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:reatividade_mixin/controllers/change_state.dart';
 
 mixin ChangeStateMixin<T extends StatefulWidget> on State<T> {
-  late ChangeState? _changeState;
+  final List<ChangeState> _changeStates = [];
 
   void useChangeState(ChangeState changeState) {
     changeState.addListener(_callback);
-    _changeState = changeState;
+    _changeStates.add(changeState);
   }
 
   void _callback() {
@@ -16,8 +16,10 @@ mixin ChangeStateMixin<T extends StatefulWidget> on State<T> {
   }
 
   @override
-  dispose() {
-    if (_changeState != null) _changeState?.removeListener(_callback);
+  void dispose() {
+    for (ChangeState changeState in _changeStates) {
+      changeState.removeListener(_callback);
+    }
     super.dispose();
   }
 }
