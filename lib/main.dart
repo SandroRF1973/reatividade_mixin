@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:reatividade_mixin/builders/observable_state_builder.dart';
+import 'package:reatividade_mixin/classes/counter_state.dart';
 import 'package:reatividade_mixin/controllers/state_observable.dart';
 
 void main() {
@@ -39,7 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            Text('Valor do counterState: $state'),
+            Text('Valor do counterState: ${counterState.counter}'),
             ElevatedButton(
               onPressed: () {
                 observableCounter.state++;
