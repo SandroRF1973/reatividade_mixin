@@ -28,6 +28,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  final counterState = CounterState();
   final observableCounter = StateObservable(0);
 
   @override
@@ -38,19 +39,7 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            ObservableStateBuilder(
-              stateObservable: observableCounter,
-              listener: (context, state) {
-                ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Valor do counter: $state')));
-              },
-              buildWhen: (oldState, newState) {
-                return newState % 2 == 0;
-              },
-              builder: (context, state, child) {
-                return Text('Valor do counterState: $state');
-              },
-            ),
+            Text('Valor do counterState: $state'),
             ElevatedButton(
               onPressed: () {
                 observableCounter.state++;
