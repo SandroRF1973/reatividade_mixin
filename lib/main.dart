@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:reatividade_mixin/classes/counter_state.dart';
 import 'package:reatividade_mixin/controllers/state_observable.dart';
+import 'package:reatividade_mixin/mixins/change_state_mixin.dart';
 
 void main() {
   runApp(const MyApp());
@@ -27,9 +28,15 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _MyHomePageState extends State<MyHomePage> with ChangeStateMixin {
   final counterState = CounterState();
   final observableCounter = StateObservable(0);
+
+  @override
+  initState() {
+    useChangeState(counterState);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
