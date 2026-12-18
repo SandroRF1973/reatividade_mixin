@@ -35,6 +35,7 @@ class _MyHomePageState extends State<MyHomePage> with ChangeStateMixin {
   @override
   initState() {
     useChangeState(counterState);
+    useChangeState(observableCounter);
     super.initState();
   }
 
@@ -47,6 +48,13 @@ class _MyHomePageState extends State<MyHomePage> with ChangeStateMixin {
           mainAxisAlignment: .center,
           children: [
             Text('Valor do counterState: ${counterState.counter}'),
+            ElevatedButton(
+              onPressed: () {
+                counterState.increment();
+              },
+              child: const Text('Incrementar'),
+            ),
+            Text('Valor do observableCounter: ${observableCounter.state}'),
             ElevatedButton(
               onPressed: () {
                 observableCounter.state++;
