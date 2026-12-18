@@ -10,7 +10,9 @@ mixin ChangeStateMixin<T extends StatefulWidget> on State<T> {
   }
 
   void _callback() {
-    setState(() {});
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
