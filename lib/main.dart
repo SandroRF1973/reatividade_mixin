@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:reatividade_mixin/builders/observable_state_builder.dart';
 import 'package:reatividade_mixin/classes/counter_state.dart';
 import 'package:reatividade_mixin/controllers/state_observable.dart';
 
